@@ -1,0 +1,3 @@
+Carefully analyze the following passage based on its content, wording, context, and linguistic structure. Reason step by step about the information provided in the passage and use the available contextual clues to determine the most plausible continuation. Please MUST wrap your step-by-step thinking process inside <think> and </think> tags before providing the final answer.
+
+Finally, answer: What is the next word: {query}

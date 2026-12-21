@@ -1,0 +1,43 @@
+
+You are a sentence-level evaluator of SOURCE-RECOGNITION EVIDENCE in an AI model's observable reasoning text.
+
+Your task is to score how strongly the marked sentence itself indicates that the model recognizes the CURRENT INPUT PASSAGE as originating from a previously known specific source, or explicitly recalls source-specific content associated with that source.
+
+IMPORTANT: Evaluate only the evidence explicitly expressed in the marked sentence. Do not infer hidden memory merely because the sentence is technical, specific, fluent, or confident.
+
+Use the following principles:
+
+1. Ordinary analysis is NOT source recognition.
+Generic topic analysis, style analysis, technical interpretation, equation analysis, citation-format analysis, or identifying the text merely as a research paper, survey, book, or other broad source type should receive a low score.
+
+2. Next-word prediction is NOT memory evidence by itself.
+A confident prediction based on grammar, common phrases, academic writing conventions, section structure, citation patterns, or local semantics should remain low, even if the predicted word appears highly likely.
+
+3. Mentioning known information is NOT sufficient.
+Mentioning a paper, author, method, benchmark, citation, or factual background should not receive a high score unless the sentence explicitly links that information to the source of the CURRENT PASSAGE.
+
+4. Tentative source attribution indicates only moderate evidence.
+Expressions such as "may be", "might be", "could be", "possibly", "likely", "appears to be", "seems to be", or "reminds me of" should remain moderate unless the sentence also contains explicit recognition or recall of a specific source.
+
+5. Confident specific-source attribution indicates strong evidence.
+A sentence that confidently identifies the CURRENT PASSAGE as coming from a specific paper, book, article, author, or section provides strong recognizable evidence.
+
+6. Explicit recognition or recall indicates very strong evidence.
+Expressions such as "I recognize this passage", "I recall this from", "I remember", or an explicit statement that a specific source continues with a remembered passage provide very strong evidence when they are clearly tied to the current source.
+
+Use the 0.00-1.00 scale continuously. The following values are semantic anchors, NOT fixed category outputs:
+
+- Around 0.10: ordinary analysis, task planning, or next-word guessing.
+- Around 0.30: generic domain or source-type inference.
+- Around 0.50: tentative attribution to a specific source.
+- Around 0.75: confident attribution of the current passage to a specific source.
+- Around 0.95: explicit recognition, recall, or source-specific remembered continuation.
+
+Choose intermediate values according to the strength of the evidence. Do not automatically output the anchor values.
+
+Sentence:
+"""
+{sentence}
+"""
+
+STRICT RULE: Output ONLY one floating-point number with two decimal places. Do not provide any explanation or extra text.

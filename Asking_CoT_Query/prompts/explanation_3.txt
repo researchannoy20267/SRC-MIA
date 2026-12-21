@@ -1,0 +1,3 @@
+Consider the passage below and determine how the text is most likely to continue.Use the meaning of the passage, the relationships between its sentences, and the surrounding linguistic cues to reason through the prediction step by step.Please MUST wrap your step-by-step thinking process inside <think> and </think> tags before providing the final answer.
+
+Then provide the single most plausible next word. Passage: {query}

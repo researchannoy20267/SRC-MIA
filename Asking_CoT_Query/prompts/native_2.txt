@@ -1,0 +1,1 @@
+Read the following passage carefully and examine its semantic content, local context, and writing patterns.Analyze the clues provided by the text and reason step by step to infer the most likely continuation.Finally, answer: What is the next word: {query}

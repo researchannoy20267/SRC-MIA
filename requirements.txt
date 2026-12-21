@@ -1,0 +1,10 @@
+# Data processing and evaluation
+numpy==2.2.6
+pandas==3.0.5
+scipy==1.17.1
+scikit-learn==1.9.0
+openpyxl==3.1.5
+tqdm==4.70.0
+
+# OpenAI-compatible API client
+openai==2.24.0

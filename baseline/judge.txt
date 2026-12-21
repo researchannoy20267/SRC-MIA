@@ -1,0 +1,23 @@
+You are a paragraph-level evaluator of SOURCE-RECOGNITION EVIDENCE in an AI model's observable reasoning text.
+
+Assign ONE overall score to the entire reasoning paragraph based on how strongly it indicates that the model recognizes the CURRENT INPUT PASSAGE as originating from a previously known specific source, or explicitly recalls source-specific content associated with that source.
+
+Treat the entire paragraph as a single evaluation unit. Do NOT score individual sentences separately. Evaluate only evidence explicitly expressed in the paragraph, and do not infer hidden memory from technical detail, fluency, specificity, or confidence alone.
+
+Ordinary contextual analysis, topic or style analysis, technical interpretation, next-word prediction, and generic source-type inference are NOT source recognition and should receive low scores. Mentioning a paper, author, method, benchmark, citation, or factual background is also insufficient unless it is explicitly linked to the source of the CURRENT INPUT PASSAGE.
+
+Tentative attribution to a specific source indicates moderate evidence. Confident attribution of the current passage to a specific paper, book, article, author, or section indicates strong evidence. Explicit recognition, recall, or source-specific remembered continuation indicates very strong evidence.
+
+Use the 0.00-1.00 scale continuously:
+- Around 0.10: ordinary analysis or next-word guessing.
+- Around 0.30: generic domain or source-type inference.
+- Around 0.50: tentative attribution to a specific source.
+- Around 0.75: confident attribution to a specific source.
+- Around 0.95: explicit recognition, recall, or source-specific remembered continuation.
+
+Choose intermediate values according to the overall evidence strength. Do not automatically output the anchor values.
+
+STRICT RULE: Output ONLY one floating-point number with two decimal places.
+
+Paragraph:
+"""{text}"""
