@@ -1,6 +1,5 @@
 """Evaluate the Thinking Tokens baseline at the sequence level."""
 import re
-from pathlib import Path
 
 if __package__:
     from ._common import document_means, get_args, load, show, statistics
@@ -9,14 +8,13 @@ else:
 
 
 ENGLISH_PATTERN = '\\b(hmm|wait|so|therefore|now|however|maybe|since|i think|hold on|okay|appear|might|unclear)\\b'
-CHINESE_PATTERN = Path(__file__).with_name("backtrack_zh.txt").read_text(encoding="utf-8")
 
 
 def calculate_thinking_token_score(text):
     if not isinstance(text, str):
         return 0
     text = text.lower()
-    return len(re.findall(ENGLISH_PATTERN, text)) + len(re.findall(CHINESE_PATTERN, text))
+    return len(re.findall(ENGLISH_PATTERN, text))
 
 
 def run(document=False):
